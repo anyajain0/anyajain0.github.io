@@ -1,0 +1,74 @@
+@font-face {
+  font-family: Lexend;
+  src: url("media/lexend-thin.ttf") format("truetype");
+  font-weight: 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lexend;
+  src: url("media/lexend-extralight.ttf") format("truetype");
+  font-weight: 200;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 109.45vw;
+  padding: 1.640625vw 1.25vw 4vw;
+  background: #fffdfd;
+  color: #000;
+  font: 100 clamp(10px, .78125vw, 14px)/1.25 Lexend, sans-serif;
+}
+header { text-align: right; }
+header h1, header p, figure { margin: 0; }
+header h1 { font-size: clamp(12px, .9375vw, 17px); font-weight: 200; }
+main {
+  display: grid;
+  grid-template-columns: 1fr repeat(2, 31.328125vw);
+  column-gap: 1.71875vw;
+  grid-template-rows: 22.1875vw 22.1875vw auto;
+  margin-top: max(18px, calc(5.3125vw - 1.25em - 1.25 * clamp(12px, .9375vw, 17px)));
+}
+.project { min-width: 0; }
+.uproar, .krill, .diyadiya { grid-column: 3; }
+.jali { grid-column: 2; grid-row: 2; }
+figcaption { text-align: right; padding-top: .3125vw; }
+figcaption strong { font-weight: 200; }
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 401 / 225;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  background: transparent;
+}
+header a { color: inherit; text-decoration: none; }
+header a:hover, header a:focus-visible { text-decoration: underline; }
+.uproar .tile { aspect-ratio: 401 / 226; }
+.diyadiya .tile { aspect-ratio: 402 / 225; }
+.tile video, .tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  body { padding: 16px 14px 40px; font-size: 12px; }
+  header h1 { font-size: 14px; }
+  main { grid-template-columns: 1fr; grid-template-rows: none; gap: 18px; margin-top: 28px; }
+  .project { grid-column: 1; grid-row: auto; }
+  figcaption { padding-top: 4px; }
+}
+
+button.tile { cursor: pointer; }
+button.tile[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #000;
+  border-radius: inherit;
+  pointer-events: none;
+}
