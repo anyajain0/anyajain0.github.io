@@ -1,5 +1,11 @@
 @font-face {
   font-family: Lexend;
+  src: url("media/lexend-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lexend;
   src: url("media/lexend-thin.ttf") format("truetype");
   font-weight: 100;
   font-display: swap;
@@ -46,7 +52,7 @@ figcaption strong { font-weight: 200; }
   background: transparent;
 }
 header a { color: inherit; text-decoration: none; }
-header a:hover, header a:focus-visible { text-decoration: underline; }
+header a:hover, header a:active, header a:focus-visible { font-weight: 700; }
 .uproar .tile { aspect-ratio: 401 / 226; }
 .diyadiya .tile { aspect-ratio: 402 / 225; }
 .tile video, .tile img {
