@@ -1,17 +1,44 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const buttons = [...document.querySelectorAll("[data-audio-toggle]")];
+const visibleVideos = new Set();
 let active = null;
+
+function syncPlayback(video) {
+  const shouldPlay = !document.hidden &&
+    (active?.video === video || (visibleVideos.has(video) && !reducedMotion.matches));
+
+  if (!shouldPlay) {
+    video.pause();
+  } else if (video.paused) {
+    video.play().catch(() => {});
+  }
+}
 
 function mute() {
   if (!active) return;
   const { button, video } = active;
   active = null;
   video.muted = true;
-  if (reducedMotion.matches) video.pause();
   button.setAttribute("aria-pressed", "false");
+  syncPlayback(video);
 }
 
-document.querySelectorAll("[data-audio-toggle]").forEach(button => {
+const observer = new IntersectionObserver(entries => {
+  for (const { target: video, isIntersecting, intersectionRatio } of entries) {
+    if (isIntersecting && intersectionRatio >= 0.15) {
+      visibleVideos.add(video);
+    } else {
+      visibleVideos.delete(video);
+      if (active?.video === video) mute();
+    }
+    syncPlayback(video);
+  }
+}, { threshold: 0.15 });
+
+for (const button of buttons) {
   const video = button.querySelector("video");
+  observer.observe(video);
+
   button.addEventListener("click", async () => {
     const wasActive = active?.button === button;
     mute();
@@ -19,29 +46,20 @@ document.querySelectorAll("[data-audio-toggle]").forEach(button => {
 
     const request = { button, video };
     active = request;
-    if (button.hasAttribute("data-silent")) {
-      button.setAttribute("aria-pressed", "true");
-      return;
-    }
-    video.muted = false;
+    video.muted = button.hasAttribute("data-silent");
     try {
       await video.play();
       if (active === request) button.setAttribute("aria-pressed", "true");
     } catch {
-      if (active !== request) return;
-      mute();
-      if (!reducedMotion.matches) video.play().catch(() => {});
+      if (active === request) mute();
     }
-  });
-});
-
-if (reducedMotion.matches) {
-  document.querySelectorAll("video").forEach(video => {
-    video.autoplay = false;
-    video.pause();
   });
 }
 
-document.addEventListener("visibilitychange", () => {
+function syncAllPlayback() {
   if (document.hidden) mute();
-});
+  for (const button of buttons) syncPlayback(button.querySelector("video"));
+}
+
+document.addEventListener("visibilitychange", syncAllPlayback);
+reducedMotion.addEventListener("change", syncAllPlayback);
