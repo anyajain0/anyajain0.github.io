@@ -1,37 +1,52 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anya Jain</title>
-<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2">
-<link rel="stylesheet" href="style.css?v=5">
-<script src="playback.js?v=2" defer></script>
-<header>
-  <h1><a href="https://linktr.ee/anyajain" target="_blank" rel="noopener noreferrer">Anya Jain</a></h1>
-  <p>To be creative is to be curious</p>
-</header>
-<main aria-label="Portfolio">
-  <figure class="project uproar">
-    <button class="tile" type="button" data-audio-toggle aria-label="Sound for Uproar" aria-pressed="false">
-      <video src="media/uproar.mp4?v=2" poster="media/uproar-poster.webp" loop muted playsinline preload="none"></video>
-    </button>
-    <figcaption><strong>“Uproar” by Lil Wayne</strong><br>Choreography by Usha Jey<br>Motion Graphics (2026)</figcaption>
-  </figure>
-  <figure class="project jali">
-    <button class="tile" type="button" data-audio-toggle aria-label="Sound for Mixed Material Jali Concepts" aria-pressed="false">
-      <video src="media/jali.mp4?v=2" poster="media/jali-poster.webp" loop muted playsinline preload="none"></video>
-    </button>
-    <figcaption><strong>Mixed Material Jali Concepts</strong><br>Music: Peace by Berlioz<br>3D Modelling &amp; Procedural Motion (2026)</figcaption>
-  </figure>
-  <figure class="project krill">
-    <button class="tile" type="button" data-audio-toggle aria-label="Sound for One in a Krillion" aria-pressed="false">
-      <video src="media/krill.mp4?v=3" poster="media/krill-poster.webp" loop muted playsinline preload="none"></video>
-    </button>
-    <figcaption><strong>“One in a Krillion”</strong><br>Music: “Free Fall” by Berlioz<br>Kinetic Typography (2026)</figcaption>
-  </figure>
-  <figure class="project diyadiya">
-    <button class="tile" type="button" data-audio-toggle data-silent aria-label="Highlight DiyaDiya Studio" aria-pressed="false"><video aria-label="DiyaDiya Studio walkthrough" src="media/diyadiya.mp4?v=2" poster="media/diyadiya-poster.webp" loop muted playsinline preload="none"></video></button>
-    <figcaption><strong>DiyaDiya Studio</strong><br>Couture Website Design (2026)</figcaption>
-  </figure>
-</main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anya Jain</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2">
+  <style>
+    body {
+      margin: 0;
+      background: #fffdfd;
+      color: #000;
+      font: 400 clamp(.75rem, .9375vw, 1.125rem)/1.25 Inter, Arial, sans-serif;
+    }
+
+    main {
+      width: min(23.25em, calc(100% - 3rem));
+      margin-inline-start: 43.984375%;
+      padding-block: 18.203125vw 3rem;
+    }
+
+    p, blockquote { margin: 0; }
+    .gap { margin-block-start: 1.25em; }
+    .section-gap { margin-block-start: 2.5em; }
+    a { color: inherit; text-underline-offset: .15em; }
+
+    @media (max-width: 640px) {
+      body { font-size: .875rem; }
+      main {
+        margin-inline: auto;
+        padding-block-start: clamp(4rem, 20vh, 10rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Website migration notice">
+    <p>Friends,</p>
+    <p class="gap">I have migrated my site to<br>
+      <a href="https://anyajain.work/" target="_blank" rel="noopener noreferrer">anyajain.work</a>
+    </p>
+    <p class="section-gap">This domain will expire shortly.</p>
+    <blockquote class="gap">
+      <p>“For there is always light,<br>
+        If only we're brave enough to see it,<br>
+        If only we're brave enough to be it”</p>
+    </blockquote>
+    <p class="section-gap">From <cite>The Hill We Climb</cite> by Amanda Gorman</p>
+    <p class="section-gap">-Anya</p>
+  </main>
+</body>
 </html>
